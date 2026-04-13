@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Recibe Regalos en Vivo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .phone-frame {
+    width: 375px;
+    height: 812px;
+    background: #fff;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 2px #1a1a1a;
+  }
+
+  .screen-gifts {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 28px 35px;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* Gift box area */
+  .gift-area {
+    position: relative;
+    width: 240px;
+    height: 230px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .gift-box {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+  }
+
+  .box-body {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 100px;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 50%, #d0d0d0 100%);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .box-stripe-v {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(180deg, #ff3b5c, #e8254a);
+  }
+
+  .box-stripe-h {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(90deg, #ff3b5c, #e8254a);
+  }
+
+  .coins-container {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 80px;
+  }
+
+  .coin {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2), inset 0 -2px 4px rgba(0,0,0,0.1), inset 0 2px 4px rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #b8860b;
+  }
+
+  .coin::after {
+    content: '$';
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .coin:nth-child(1) { left: 10px; top: 10px; }
+  .coin:nth-child(2) { left: 35px; top: 0; }
+  .coin:nth-child(3) { left: 60px; top: 5px; }
+  .coin:nth-child(4) { left: 85px; top: 10px; }
+  .coin:nth-child(5) { left: 20px; top: 35px; }
+  .coin:nth-child(6) { left: 45px; top: 30px; }
+  .coin:nth-child(7) { left: 70px; top: 35px; }
+  .coin:nth-child(8) { left: 50px; top: 55px; }
+
+  .box-lid {
+    position: absolute;
+    bottom: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 155px;
+    height: 25px;
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 4px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+    animation: lidBounce 2s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .lid-stripe {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 100%;
+    background: linear-gradient(180deg, #ff3b5c, #e8254a);
+  }
+
+  @keyframes lidBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+    25% { transform: translateX(-50%) translateY(-15px) rotate(-15deg); }
+    50% { transform: translateX(-50%) translateY(-8px) rotate(-5deg); }
+    75% { transform: translateX(-50%) translateY(-12px) rotate(-10deg); }
+  }
+
+  .bow {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: lidBounce 2s ease-in-out infinite;
+  }
+
+  .bow-loop {
+    position: absolute;
+    width: 50px;
+    height: 35px;
+    border: 4px solid #e8254a;
+    background: rgba(232, 37, 74, 0.15);
+    border-radius: 50%;
+  }
+
+  .bow-loop-left {
+    transform: rotate(-30deg);
+    left: -35px;
+    top: -15px;
+  }
+
+  .bow-loop-right {
+    transform: rotate(30deg);
+    left: 5px;
+    top: -15px;
+  }
+
+  .bow-center {
+    width: 16px;
+    height: 16px;
+    background: #e8254a;
+    border-radius: 50%;
+    position: absolute;
+    left: -2px;
+    top: -2px;
+  }
+
+  .bow-tail {
+    position: absolute;
+    width: 4px;
+    height: 30px;
+    background: #e8254a;
+    border-radius: 2px;
+  }
+
+  .bow-tail-left {
+    left: -20px;
+    top: 10px;
+    transform: rotate(20deg);
+  }
+
+  .bow-tail-right {
+    left: 30px;
+    top: 10px;
+    transform: rotate(-20deg);
+  }
+
+  .floating-coin {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #b8860b;
+    animation: floatUp 3s ease-out infinite;
+    opacity: 0;
+  }
+
+  .floating-coin::after { content: '$'; }
+
+  .floating-coin:nth-child(1) { left: 20%; animation-delay: 0s; }
+  .floating-coin:nth-child(2) { left: 40%; animation-delay: 0.5s; }
+  .floating-coin:nth-child(3) { left: 60%; animation-delay: 1s; }
+  .floating-coin:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+  .floating-coin:nth-child(5) { left: 30%; animation-delay: 0.8s; }
+  .floating-coin:nth-child(6) { left: 70%; animation-delay: 1.3s; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-180px) rotate(360deg); opacity: 0; }
+  }
+
+  .gifts-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .gifts-subtitle {
+    font-size: 15px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    padding: 0 10px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: #e5e5e5;
+    margin-bottom: 24px;
+  }
+
+  .policy-text {
+    font-size: 13.5px;
+    color: #888;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    padding: 0 5px;
+  }
+
+  .policy-text .bold-link {
+    color: #333;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ok-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #ff2d55, #e8254a);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 15px rgba(232, 37, 74, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ok-button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(232, 37, 74, 0.45);
+  }
+
+  .ok-button:active {
+    transform: scale(0.98);
+  }
+
+  .ok-button::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    100% { left: 100%; }
+  }
+
+  /* Responsive */
+  @media (max-width: 420px) {
+    .phone-frame {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <div class="screen-gifts">
+
+    <!-- Gift box area -->
+    <div class="gift-area">
+      <!-- Floating coins -->
+      <div class="floating-coin"></div>
+      <div class="floating-coin"></div>
+      <div class="floating-coin"></div>
+      <div class="floating-coin"></div>
+      <div class="floating-coin"></div>
+      <div class="floating-coin"></div>
+
+      <!-- Bow -->
+      <div class="bow">
+        <div class="bow-loop bow-loop-left"></div>
+        <div class="bow-loop bow-loop-right"></div>
+        <div class="bow-center"></div>
+        <div class="bow-tail bow-tail-left"></div>
+        <div class="bow-tail bow-tail-right"></div>
+      </div>
+
+      <!-- Lid -->
+      <div class="box-lid">
+        <div class="lid-stripe"></div>
+      </div>
+
+      <!-- Coins in box -->
+      <div class="coins-container">
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+      </div>
+
+      <!-- Box body -->
+      <div class="box-body">
+        <div class="box-stripe-v"></div>
+        <div class="box-stripe-h"></div>
+      </div>
+    </div>
+
+    <!-- Title & text in Spanish -->
+    <h1 class="gifts-title">Recibe Regalos en Vivo</h1>
+    <p class="gifts-subtitle">Transmite EN VIVO para comenzar a recibir Regalos de tus espectadores y obtener ingresos a través de tu contenido.</p>
+    <div class="divider"></div>
+    <p class="policy-text">
+      Las cuentas elegibles deben estar en buen estado, seguir nuestras
+      <span class="bold-link">Normas de la Comunidad</span>, aceptar los
+      <span class="bold-link">Términos de Servicio</span>,
+      la <span class="bold-link">Política de Privacidad</span> y la
+      <span class="bold-link">Política de Recompensas</span>.
+    </p>
+
+    <!-- OK Button -->
+    <button class="ok-button">Aceptar</button>
+
+  </div>
+
+</div>
+
+</body>
+</html>
